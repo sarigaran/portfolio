@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Arigaran S — Software Developer in Chennai. React.js, Redux Toolkit, React Query, Nx, Python, Django, Frappe. An interactive 3D desk portfolio."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>Arigaran S | Software Developer</title>
+    <link rel="icon" href="./assets/favicon.png" type="image/png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body data-station="">
+    <canvas id="stage" aria-label="Interactive 3D desk with an ID badge, a deck of skill cards, a laptop and credentials"></canvas>
+
+    <!-- intro -->
+    <div id="intro" aria-hidden="true">
+      <h1 id="introName">ARIGARAN</h1>
+      <p id="introRole">Software Developer</p>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud">
+      <header class="hud-top">
+        <a class="logo" href="./" aria-label="Arigaran S — home">AS<span>.</span></a>
+        <div class="hud-actions">
+          <button type="button" id="textBtn" class="pill">Text version</button>
+          <a class="pill" href="./assets/Arigaran_S_Resume.pdf" download="Arigaran_S_Resume.pdf" data-resume>Resume ↓</a>
+          <button type="button" id="contactBtn" class="pill pill-solid">Contact</button>
+        </div>
+      </header>
+
+      <section id="stationPanel" aria-live="polite">
+        <p id="stationKicker"></p>
+        <h2 id="stationTitle"></h2>
+        <p id="stationText"></p>
+      </section>
+
+      <div id="deckControls" role="toolbar" aria-label="Deck controls">
+        <button type="button" data-action="shuffle">Shuffle</button>
+        <button type="button" data-action="category">Sort: Category</button>
+        <button type="button" data-action="alpha">Fan A–Z</button>
+        <button type="button" data-action="stack">Stack</button>
+        <button type="button" data-action="flip">Flip all</button>
+      </div>
+
+      <nav class="hud-bottom" aria-label="Stations">
+        <button type="button" id="prevBtn" class="arrow" aria-label="Previous station">←</button>
+        <div id="stationNav"></div>
+        <button type="button" id="nextBtn" class="arrow" aria-label="Next station">→</button>
+      </nav>
+      <p class="hud-hint">Scroll, swipe or use ← → to move the camera</p>
+    </div>
+
+    <!-- contact (shown when the badge is flipped) -->
+    <aside id="contactPanel" aria-hidden="true" aria-label="Contact">
+      <button type="button" class="cp-close" aria-label="Flip badge back">×</button>
+      <p class="cp-kicker">Contact</p>
+      <a href="mailto:arigaran1504@gmail.com">arigaran1504@gmail.com</a>
+      <a href="tel:+919345538396">+91 93455 38396</a>
+      <a href="https://www.linkedin.com/in/arigaran-s-781370219/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/sarigaran" target="_blank" rel="noopener">GitHub ↗</a>
+    </aside>
+
+
+    <!-- final section: character + contact (scrolls inside itself) -->
+    <section id="finale" aria-label="Contact" hidden>
+      <canvas id="charCanvas" aria-hidden="true"></canvas>
+      <div class="finale-content">
+        <header class="f-hero">
+          <p class="f-kicker f-fade">05 — Say hi</p>
+          <h2 class="f-title">
+            <span class="line"><span class="w">Let's</span></span>
+            <span class="line"><span class="w">build</span></span>
+            <span class="line"><span class="w">something<i>.</i></span></span>
+          </h2>
+          <p class="f-lead f-fade">
+            Got a role, a project or just a question? Scroll down and follow my little helper to the form.
+          </p>
+          <p class="f-cue f-fade" aria-hidden="true">Scroll <span>↓</span></p>
+        </header>
+
+        <form id="finaleForm" class="f-form" novalidate>
+          <p class="f-label f-reveal">Send a message</p>
+          <label class="f-field f-reveal">
+            <span>Your name</span>
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="f-field f-reveal">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label class="f-field f-reveal">
+            <span>Message</span>
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <div class="f-reveal f-submit">
+            <button type="submit" class="f-btn">Send message <span aria-hidden="true">→</span></button>
+            <p class="f-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="f-details">
+          <p class="f-label f-reveal">Or reach me directly</p>
+          <a class="f-detail" href="mailto:arigaran1504@gmail.com"><span>Email</span>arigaran1504@gmail.com</a>
+          <a class="f-detail" href="tel:+919345538396"><span>Phone</span>+91 93455 38396</a>
+          <a class="f-detail" href="https://www.linkedin.com/in/arigaran-s-781370219/" target="_blank" rel="noopener"
+            ><span>LinkedIn</span>linkedin.com/in/arigaran-s ↗</a
+          >
+          <a class="f-detail" href="https://github.com/sarigaran" target="_blank" rel="noopener"
+            ><span>GitHub</span>github.com/sarigaran ↗</a
+          >
+          <p class="f-detail"><span>Location</span>Chennai, India</p>
+        </div>
+
+        <div class="f-resume">
+          <a id="resumeDownload" class="f-btn f-btn-big" href="./assets/Arigaran_S_Resume.pdf" download="Arigaran_S_Resume.pdf" data-resume>
+            Download Resume <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <footer id="finaleEnd" class="f-end">
+          <p>Thanks for stopping by the desk.</p>
+          <p class="f-copy">© Arigaran S</p>
+        </footer>
+      </div>
+    </section>
+    <div id="bubble" class="bubble" aria-live="polite"></div>
+
+    <!-- text version / fallback -->
+    <div id="textVersion" role="dialog" aria-modal="true" aria-label="Resume as text" hidden>
+      <div class="tv-inner">
+        <button type="button" class="tv-close" aria-label="Close text version">×</button>
+        <div class="tv-body"></div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3.2.0/dist/email.min.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
